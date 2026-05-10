@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Riddhi Choudhary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#ffdee9,#b5fffc);
+      overflow-x:hidden;
+      color:#333;
+    }
+
+    .container{
+      width:100%;
+      max-width:450px;
+      margin:auto;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .screen{
+      display:none;
+      animation:fade .7s ease;
+    }
+
+    .active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .card{
+      background:rgba(255,255,255,0.75);
+      backdrop-filter:blur(10px);
+      border-radius:25px;
+      padding:22px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+      margin-top:20px;
+      text-align:center;
+    }
+
+    h1{
+      font-size:2rem;
+      color:#ff4f81;
+      margin-bottom:10px;
+    }
+
+    h2{
+      margin-bottom:15px;
+      color:#ff4f81;
+    }
+
+    p{
+      margin-bottom:15px;
+      line-height:1.6;
+    }
+
+    button{
+      padding:12px 22px;
+      border:none;
+      border-radius:15px;
+      background:#ff4f81;
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+      width:100%;
+      font-weight:600;
+    }
+
+    button:hover{
+      background:#ff2f68;
+      transform:scale(1.03);
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:2px solid #ffd1df;
+      outline:none;
+      margin-top:10px;
+      font-size:1rem;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:15px;
+    }
+
+    .gallery img{
+      width:100%;
+      border-radius:18px;
+      height:180px;
+      object-fit:cover;
+      box-shadow:0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .birthday-card{
+      margin-top:20px;
+      padding:25px;
+      border-radius:25px;
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+      color:white;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .birthday-card h1{
+      color:white;
+      font-size:2.2rem;
+    }
+
+    .birthday-card p{
+      font-size:1rem;
+      margin-top:10px;
+    }
+
+    .heart{
+      font-size:2rem;
+      animation:beat 1s infinite;
+      display:inline-block;
+    }
+
+    @keyframes beat{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.2)}
+      100%{transform:scale(1)}
+    }
+
+    .question-number{
+      font-size:0.9rem;
+      color:#666;
+      margin-bottom:10px;
+    }
+
+    .final-message{
+      font-size:1.1rem;
+      margin-top:15px;
+      font-weight:500;
+    }
+
+    @media(max-width:500px){
+      h1{
+        font-size:1.8rem;
+      }
+
+      .gallery img{
+        height:150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Welcome Screen -->
+  <div class="screen active" id="welcome">
+    <div class="card">
+      <h1>Happy Birthday 🎂</h1>
+      <h2>Riddhi Choudhary</h2>
+      <p>A magical birthday surprise is waiting for you 💖</p>
+
+      <div class="gallery">
+        <img src="WhatsApp Image 2026-05-10 at 5.52.53 PM.jpeg" alt="pic">
+        <img src="WhatsApp Image 2026-05-10 at 5.47.28 PM.jpeg" alt="pic">
+        <img src="WhatsApp Image 2026-05-10 at 5.47.28 PM (1).jpeg" alt="pic">
+        <img src="WhatsApp Image 2026-05-10 at 5.47.28 PM (2).jpeg" alt="pic">
+      </div>
+
+      <button onclick="nextScreen(1)">Start Birthday Puzzle 🎁</button>
+    </div>
+  </div>
+
+  <!-- Question Screens -->
+
+  <div class="screen" id="q1">
+    <div class="card">
+      <div class="question-number">Puzzle 1 / 8</div>
+      <h2>🍕 What do you like to eat most?</h2>
+      <input type="text" placeholder="Type your favourite food...">
+      <button onclick="nextScreen(2)">Next Puzzle ➜</button>
+    </div>
+  </div>
+
+  <div class="screen" id="q2">
+    <div class="card">
+      <div class="question-number">Puzzle 2 / 8</div>
+      <h2>🎈 How old do you feel today?</h2>
+      <input type="number" placeholder="Your birthday mood age...">
+      <button onclick="nextScreen(3)">Unlock Next 🔓</button>
+    </div>
+  </div>
+
+  <div class="screen" id="q3">
+    <div class="card">
+      <div class="question-number">Puzzle 3 / 8</div>
+      <h2>📏 What's your height?</h2>
+      <input type="text" placeholder="Example: 5'4">
+      <button onclick="nextScreen(4)">Continue 💕</button>
+    </div>
+  </div>
+
+  <div class="screen" id="q4">
+    <div class="card">
+      <div class="question-number">Puzzle 4 / 8</div>
+      <h2>⚖️ What's your weight?</h2>
+      <input type="text" placeholder="Type here...">
+      <button onclick="nextScreen(5)">Next Question 🌸</button>
+    </div>
+  </div>
+
+  <div class="screen" id="q5">
+    <div class="card">
+      <div class="question-number">Puzzle 5 / 8</div>
+      <h2>💖 Who is your favourite person?</h2>
+      <input type="text" placeholder="Someone special...">
+      <button onclick="nextScreen(6)">Continue 🎀</button>
+    </div>
+  </div>
+
+  <div class="screen" id="q6">
+    <div class="card">
+      <div class="question-number">Puzzle 6 / 8</div>
+      <h2>🎁 Which gift are you most excited for this year?</h2>
+      <input type="text" placeholder="Your dream gift...">
+      <button onclick="nextScreen(7)">Next ➜</button>
+    </div>
+  </div>
+
+  <div class="screen" id="q7">
+    <div class="card">
+      <div class="question-number">Puzzle 7 / 8</div>
+      <h2>🎵 Which song do you like the most?</h2>
+      <input type="text" placeholder="Favourite song name...">
+      <button onclick="nextScreen(8)">Keep Going 🌷</button>
+    </div>
+  </div>
+
+  <div class="screen" id="q8">
+    <div class="card">
+      <div class="question-number">Puzzle 8 / 8</div>
+      <h2>✨ What is your happiest memory and with who?</h2>
+      <input type="text" placeholder="Write your memory...">
+      <button onclick="showBirthdayCard()">Open Birthday Card 🎂</button>
+    </div>
+  </div>
+
+  <!-- Final Card -->
+  <div class="screen" id="finalCard">
+    <div class="birthday-card">
+      <div class="heart">💖</div>
+      <h1>Happy Birthday Riddhi!</h1>
+      <p>
+        May your smile always shine brighter than stars ✨<br><br>
+        Wishing you happiness, love, success and endless memories.
+      </p>
+
+      <div class="gallery">
+        <img src="WhatsApp Image 2026-05-10 at 5.47.28 PM (3).jpeg" alt="pic">
+        <img src="WhatsApp Image 2026-05-10 at 5.52.53 PM.jpeg" alt="pic">
+        <img src="WhatsApp Image 2026-05-10 at 5.47.28 PM.jpeg" alt="pic">
+        <img src="WhatsApp Image 2026-05-10 at 5.47.28 PM (2).jpeg" alt="pic">
+      </div>
+
+      <p class="final-message">
+        🎂 Keep smiling, keep glowing and enjoy your special day to the fullest! 💕
+      </p>
+
+      <button onclick="launchConfetti()">Celebrate Again 🎉</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function nextScreen(num){
+    const screens=document.querySelectorAll('.screen');
+    screens.forEach(s=>s.classList.remove('active'));
+    document.getElementById('q'+num).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function showBirthdayCard(){
+    const screens=document.querySelectorAll('.screen');
+    screens.forEach(s=>s.classList.remove('active'));
+    document.getElementById('finalCard').classList.add('active');
+    launchConfetti();
+    window.scrollTo(0,0);
+  }
+
+  function launchConfetti(){
+    const duration = 4 * 1000;
+    const animationEnd = Date.now() + duration;
+
+    const randomInRange = (min, max) => {
+      return Math.random() * (max - min) + min;
+    };
+
+    const interval = setInterval(function() {
+      const timeLeft = animationEnd - Date.now();
+
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
+      }
+
+      const particleCount = 50 * (timeLeft / duration);
+
+      confetti({
+        particleCount,
+        startVelocity: 30,
+        spread: 360,
+        ticks: 60,
+        origin: {
+          x: randomInRange(0.1, 0.3),
+          y: Math.random() - 0.2
+        }
+      });
+
+      confetti({
+        particleCount,
+        startVelocity: 30,
+        spread: 360,
+        ticks: 60,
+        origin: {
+          x: randomInRange(0.7, 0.9),
+          y: Math.random() - 0.2
+        }
+      });
+    }, 250);
+  }
+
+  setTimeout(()=>{
+    launchConfetti();
+  },1000);
+</script>
+
+</body>
+</html>
+s
